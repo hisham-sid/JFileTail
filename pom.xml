@@ -102,7 +102,7 @@
           <archive>
             <manifest>
               <addClasspath>true</addClasspath>
-              <mainClass>io.github.theprez.jtailor.JTailor</mainClass>
+              <mainClass>io.github.theprez.jfiletail.JFileTail</mainClass>
             </manifest>
           </archive>
           <descriptorRefs>

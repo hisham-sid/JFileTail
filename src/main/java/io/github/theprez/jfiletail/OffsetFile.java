@@ -35,8 +35,15 @@ public class OffsetFile extends OffsetManager {
             return 0;
         }
 
+        // Check creationTime (file replaced)
         if (!super.isOlderThan(getModifyTime(m_offsetFile))) {
-            Debug.debug("Warning: file has changed");
+            Debug.debug("Warning: file has changed (creationTime)");
+            return 0;
+        }
+
+        // Check lastModifiedTime (in-place edit)
+        if (OffsetManager.getModifyTime(m_file).compareTo(getModifyTime(m_offsetFile)) > 0) {
+            Debug.debug("Warning: file has changed (lastModifiedTime)");
             return 0;
         }
 
